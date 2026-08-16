@@ -258,7 +258,7 @@ export default function HeroCarousel() {
               <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                 <div>
                   <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">
-                    Starting Price
+                    Ticket Price
                   </div>
                   <div className="text-xl font-extrabold text-white">
                     {current.price}
