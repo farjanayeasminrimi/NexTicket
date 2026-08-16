@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@plugin "daisyui";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    font-family: 'Outfit', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  :root {
+    /* --- Dark Mode (Charcoal Base + Metallic Champagne Gold) --- */
+    --bg-main: #09090b;
+    --text-main: #f8fafc;
+    --text-muted: #a1a1aa;
+
+    /* Logo Theme Tokens (Dark Mode) */
+    --logo-nex-color: #ffffff;
+    --logo-gold-1: #f9e4b7;
+    --logo-gold-2: #e3bc6b;
+    --logo-gold-3: #b88b32;
+    --logo-silver-1: #ffffff;
+    --logo-silver-2: #94a3b8;
+    --logo-halo-fill: rgba(227, 188, 107, 0.12);
+    --logo-glow-shadow: 0 4px 18px rgba(227, 188, 107, 0.35);
+
+    /* Floating Glass Header */
+    --glass-bg: rgba(18, 18, 22, 0.88);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-shadow: 0 16px 45px -10px rgba(0, 0, 0, 0.80);
+
+    /* Navigation Inner Bar */
+    --nav-inner-bg: rgba(30, 30, 36, 0.90);
+    --nav-inner-border: rgba(255, 255, 255, 0.12);
+    --nav-link-color: #cbd5e1;
+    --nav-link-hover-color: #ffffff;
+    --nav-link-hover-bg: rgba(255, 255, 255, 0.14);
+    --nav-link-hover-border: rgba(255, 255, 255, 0.22);
+    --nav-active-bg: rgba(255, 255, 255, 0.95);
+    --nav-active-color: #09090b;
+    --nav-active-border: rgba(255, 255, 255, 1);
+
+    /* Buttons (Minimalist High-Contrast) */
+    --btn-gold-bg: #ffffff;
+    --btn-gold-text: #09090b;
+    --btn-gold-shadow: 0 4px 20px rgba(255, 255, 255, 0.18);
+
+    --btn-icon-bg: rgba(255, 255, 255, 0.08);
+    --btn-icon-border: rgba(255, 255, 255, 0.14);
+    --btn-icon-hover-bg: rgba(255, 255, 255, 0.18);
+    --btn-icon-hover-color: #ffffff;
+
+    --organizer-bg: rgba(255, 255, 255, 0.08);
+    --organizer-color: #f1f5f9;
+    --organizer-border: rgba(255, 255, 255, 0.16);
+
+    /* Dropdown Glass */
+    --dropdown-bg: rgba(18, 18, 24, 0.96);
+    --dropdown-blur: blur(28px) saturate(200%);
+    --dropdown-border: rgba(255, 255, 255, 0.14);
+  }
+
+  [data-theme="light"] {
+    /* --- Light Mode (Clean Porcelain + Adjustable Light Mode Logo Tokens!) --- */
+    --bg-main: #f8fafc;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+
+    /* Logo Theme Tokens (Light Mode) */
+    --logo-nex-color: #0f172a;
+    --logo-gold-1: #d4a94a;
+    --logo-gold-2: #b88b32;
+    --logo-gold-3: #78520e;
+    --logo-silver-1: #334155;
+    --logo-silver-2: #64748b;
+    --logo-halo-fill: rgba(184, 139, 50, 0.14);
+    --logo-glow-shadow: 0 4px 14px rgba(184, 139, 50, 0.25);
+
+    /* Floating Glass Header */
+    --glass-bg: rgba(255, 255, 255, 0.94);
+    --glass-border: rgba(15, 23, 42, 0.12);
+    --glass-shadow: 0 12px 35px -6px rgba(15, 23, 42, 0.08);
+
+    /* Navigation Inner Bar */
+    --nav-inner-bg: rgba(241, 245, 249, 0.95);
+    --nav-inner-border: rgba(15, 23, 42, 0.12);
+    --nav-link-color: #334155;
+    --nav-link-hover-color: #0f172a;
+    --nav-link-hover-bg: rgba(15, 23, 42, 0.08);
+    --nav-link-hover-border: rgba(15, 23, 42, 0.18);
+    --nav-active-bg: rgba(15, 23, 42, 0.95);
+    --nav-active-color: #ffffff;
+    --nav-active-border: rgba(15, 23, 42, 1);
+
+    /* Buttons (Minimalist High-Contrast) */
+    --btn-gold-bg: #0f172a;
+    --btn-gold-text: #ffffff;
+    --btn-gold-shadow: 0 4px 20px rgba(15, 23, 42, 0.20);
+
+    --btn-icon-bg: rgba(15, 23, 42, 0.05);
+    --btn-icon-border: rgba(15, 23, 42, 0.14);
+    --btn-icon-hover-bg: rgba(15, 23, 42, 0.12);
+    --btn-icon-hover-color: #0f172a;
+
+    --organizer-bg: rgba(15, 23, 42, 0.06);
+    --organizer-color: #0f172a;
+    --organizer-border: rgba(15, 23, 42, 0.16);
+
+    /* Dropdown Glass */
+    --dropdown-bg: rgba(255, 255, 255, 0.98);
+    --dropdown-blur: blur(28px) saturate(200%);
+    --dropdown-border: rgba(15, 23, 42, 0.14);
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    transition: background-color 0.35s ease, color 0.35s ease;
+    overflow-x: hidden;
+  }
+}
+
+/* Dynamic Logo Wordmark Gradient Class */
+.logo-ticket-text {
+  background: linear-gradient(135deg, var(--logo-gold-1) 0%, var(--logo-gold-2) 50%, var(--logo-gold-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: all 0.35s ease;
+}
+
+.logo-nex-text {
+  color: var(--logo-nex-color);
+  transition: color 0.35s ease;
+}
+
+/* Glassmorphism Panel Container */
+.glass-panel {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Glass Dropdown */
+.glass-dropdown {
+  background: var(--dropdown-bg);
+  -webkit-backdrop-filter: var(--dropdown-blur);
+  backdrop-filter: var(--dropdown-blur);
+  border: 1px solid var(--dropdown-border);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+/* Primary CTA Button */
+.gold-btn {
+  background: var(--btn-gold-bg);
+  color: var(--btn-gold-text);
+  font-weight: 700;
+  box-shadow: var(--btn-gold-shadow);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gold-btn:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.25);
+  filter: brightness(1.06);
+}
+
+/* Icon Buttons */
+.icon-btn {
+  background-color: var(--btn-icon-bg);
+  border: 1px solid var(--btn-icon-border);
+  color: var(--text-main);
+  transition: all 0.25s ease;
+}
+
+.icon-btn:hover {
+  background-color: var(--btn-icon-hover-bg);
+  border-color: var(--glass-border-hover);
+  color: var(--btn-icon-hover-color);
+  transform: translateY(-1px);
+}
+
+/* Navigation Links */
+.nav-link {
+  color: var(--nav-link-color);
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.nav-link:hover {
+  color: var(--nav-link-hover-color);
+  background-color: var(--nav-link-hover-bg);
+  border-color: var(--nav-link-hover-border);
+}
+
+.nav-link-active {
+  background-color: var(--nav-active-bg);
+  color: var(--nav-active-color);
+  border: 1px solid var(--nav-active-border);
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Organizer Badge */
+.organizer-badge {
+  background-color: var(--organizer-bg);
+  color: var(--organizer-color);
+  border: 1px solid var(--organizer-border);
+  transition: all 0.25s ease;
+}
+
+.organizer-badge:hover {
+  background-color: var(--btn-icon-hover-bg);
+  border-color: var(--glass-border-hover);
+  transform: translateY(-1px);
+}
+
+/* Keyframe animations for synchronized hero transitions */
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
