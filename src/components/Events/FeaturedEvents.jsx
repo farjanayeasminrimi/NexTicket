@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import Link from "next/link";
 import {
   Calendar,
   MapPin,
@@ -9,7 +10,6 @@ import {
   Sparkles,
   Clock,
   ChevronRight,
-  Filter,
 } from "lucide-react";
 
 /**
@@ -24,7 +24,7 @@ export const FEATURED_EVENTS = [
     eventDate: "JAN 18, 2027",
     time: "09:00 PM EST",
     location: "Neo Horizon Dome, Los Angeles",
-    price: "$140 - $680",
+    price: "$140",
     category: "CONCERT",
     image: "/images/concert.jpg",
     statusTag: "JUST LAUNCHED",
@@ -38,7 +38,7 @@ export const FEATURED_EVENTS = [
     eventDate: "DEC 05, 2026",
     time: "09:00 AM PST",
     location: "Silicon Convention Center, San Francisco",
-    price: "$290 - $1,200",
+    price: "$290",
     category: "CORPORATE",
     image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1200&auto=format&fit=crop",
     statusTag: "NEW LAUNCH",
@@ -52,7 +52,7 @@ export const FEATURED_EVENTS = [
     eventDate: "NOV 14, 2026",
     time: "07:30 PM CET",
     location: "Palais de Grand Opera, Paris",
-    price: "$450 - $1,800",
+    price: "$450",
     category: "GALA",
     image: "/images/gala.jpg",
     statusTag: "FEATURED",
@@ -66,7 +66,7 @@ export const FEATURED_EVENTS = [
     eventDate: "SEP 28, 2026",
     time: "08:00 PM EST",
     location: "Nexus Arena, New York",
-    price: "$120 - $550",
+    price: "$120",
     category: "CONCERT",
     image: "/images/concert.jpg",
     statusTag: "POPULAR",
@@ -80,7 +80,7 @@ export const FEATURED_EVENTS = [
     eventDate: "DEC 08, 2026",
     time: "04:00 PM JST",
     location: "Outdoor Arena, Tokyo",
-    price: "$180 - $720",
+    price: "$180",
     category: "FESTIVAL",
     image: "/images/festival.jpg",
     statusTag: "SELLING FAST",
@@ -94,7 +94,7 @@ export const FEATURED_EVENTS = [
     eventDate: "AUG 30, 2026",
     time: "08:30 PM EST",
     location: "Harbor Promenade, Miami",
-    price: "$95 - $320",
+    price: "$95",
     category: "PRIVATE",
     image: "https://images.unsplash.com/photo-1511192336575-5a79af67a629?q=80&w=1200&auto=format&fit=crop",
     statusTag: "LIMITED",
@@ -103,23 +103,21 @@ export const FEATURED_EVENTS = [
 ];
 
 export default function FeaturedEvents() {
-  const [showAll, setShowAll] = useState(false);
-
   // Sort events chronologically from latest launched date to older sequences
   const sortedEvents = [...FEATURED_EVENTS].sort(
     (a, b) => new Date(b.launchDate) - new Date(a.launchDate)
   );
 
-  // Show only 3 cards by default, or all when toggled
-  const displayedEvents = showAll ? sortedEvents : sortedEvents.slice(0, 3);
+  // Home Page displays top 3 featured events only
+  const displayedEvents = sortedEvents.slice(0, 3);
 
   return (
     <section id="events" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 border-b border-slate-200 dark:border-white/10 pb-8">
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-100 dark:bg-white/10 text-slate-800 dark:text-slate-200 text-xs font-bold uppercase tracking-wider border border-slate-200 dark:border-white/15">
-            <Sparkles className="w-3.5 h-3.5 text-slate-500 dark:text-slate-300" />
+          <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-500/10 text-amber-900 dark:bg-white/10 dark:text-slate-200 text-xs font-extrabold uppercase tracking-wider border border-amber-500/30 dark:border-white/15">
+            <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-slate-300" />
             <span>Latest Event Launches</span>
           </div>
 
@@ -127,30 +125,29 @@ export default function FeaturedEvents() {
             Featured Events
           </h2>
 
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl font-light">
+          <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 max-w-2xl font-normal">
             Discover newly launched concerts, galas, and festivals ordered from latest to older releases.
           </p>
         </div>
 
-        {/* View All Toggle / Link */}
+        {/* View All Toggle / Link to /events Route */}
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setShowAll(!showAll)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-slate-300 dark:border-white/20 bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-slate-900 dark:text-white font-semibold text-xs transition-all backdrop-blur-md cursor-pointer"
+          <Link
+            href="/events"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-slate-300/90 dark:border-white/20 bg-slate-200/50 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-slate-900 dark:text-white font-semibold text-xs transition-all backdrop-blur-md cursor-pointer shadow-sm group"
           >
-            <span>{showAll ? "Show Top 3 Events" : `View All Events (${sortedEvents.length})`}</span>
-            <ChevronRight className={`w-4 h-4 transition-transform ${showAll ? "rotate-90" : ""}`} />
-          </button>
+            <span>View All Events ({sortedEvents.length})</span>
+            <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
 
-      {/* 3 Visible Cards Grid (Latest to Older sequence) */}
+      {/* Top 3 Featured Event Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {displayedEvents.map((evt, idx) => (
+        {displayedEvents.map((evt) => (
           <div
             key={evt.id}
-            className="group glass-dropdown rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-lg hover:shadow-2xl transition-all duration-350 flex flex-col justify-between hover:-translate-y-1.5"
+            className="group bg-white dark:bg-zinc-900/90 rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-xl hover:shadow-2xl transition-all duration-350 flex flex-col justify-between hover:-translate-y-1.5"
           >
             {/* Top Card Image & Tags */}
             <div className="relative h-56 w-full overflow-hidden bg-slate-900">
@@ -195,18 +192,18 @@ export default function FeaturedEvents() {
             {/* Card Body */}
             <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
               <div className="space-y-1.5">
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors line-clamp-1">
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-slate-200 transition-colors line-clamp-1">
                   {evt.title}
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 font-normal">
+                <p className="text-xs text-slate-700 dark:text-slate-300 line-clamp-2 font-normal">
                   {evt.subtitle}
                 </p>
               </div>
 
               {/* Location */}
               <div className="pt-2 border-t border-slate-200 dark:border-white/10 text-xs">
-                <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 truncate">
-                  <MapPin className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                <div className="flex items-center gap-1.5 text-slate-800 dark:text-slate-200 truncate">
+                  <MapPin className="w-3.5 h-3.5 text-amber-600 dark:text-slate-400 flex-shrink-0" />
                   <span className="truncate font-medium">{evt.location}</span>
                 </div>
               </div>
@@ -214,10 +211,10 @@ export default function FeaturedEvents() {
               {/* Price & Action Button */}
               <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold block">
+                  <span className="text-[10px] text-slate-700 dark:text-slate-400 uppercase tracking-wider font-bold block">
                     Ticket Price
                   </span>
-                  <span className="text-lg font-extrabold text-slate-900 dark:text-white">
+                  <span className="text-lg font-black text-slate-900 dark:text-white">
                     {evt.price}
                   </span>
                 </div>
@@ -235,19 +232,16 @@ export default function FeaturedEvents() {
         ))}
       </div>
 
-      {/* Footer Link to Event Page */}
-      {!showAll && (
-        <div className="mt-12 text-center">
-          <button
-            type="button"
-            onClick={() => setShowAll(true)}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer group"
-          >
-            <span>Showing 3 of {sortedEvents.length} latest launches. Click to view all event passes</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-          </button>
-        </div>
-      )}
+      {/* Footer Link to All Events Route */}
+      <div className="mt-12 text-center">
+        <Link
+          href="/events"
+          className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer group"
+        >
+          <span>Showing top 3 featured launches. Click to view all {sortedEvents.length} event passes on the Events catalog page</span>
+          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+        </Link>
+      </div>
     </section>
   );
 }

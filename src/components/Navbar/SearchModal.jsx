@@ -22,17 +22,17 @@ export default function SearchModal({ isOpen, onClose }) {
         </button>
 
         <div className="flex items-center gap-3 border-b border-slate-200 dark:border-white/10 pb-4">
-          <Search className="w-6 h-6 text-slate-400 dark:text-slate-300" />
+          <Search className="w-6 h-6 text-slate-600 dark:text-slate-300" />
           <input
             type="text"
             placeholder="Search concerts, galas, festivals, artists..."
-            className="w-full bg-transparent text-lg text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none"
+            className="w-full bg-transparent text-lg text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 outline-none font-medium"
             autoFocus
           />
         </div>
 
         <div className="mt-4">
-          <div className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest mb-3">
+          <div className="text-xs font-extrabold text-slate-800 dark:text-slate-400 uppercase tracking-widest mb-3">
             Trending Searches
           </div>
           <div className="flex flex-wrap gap-2">
@@ -40,7 +40,7 @@ export default function SearchModal({ isOpen, onClose }) {
               <button
                 key={i}
                 type="button"
-                className="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/15 transition-all"
+                className="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-200/70 hover:bg-slate-300/80 dark:bg-white/10 dark:hover:bg-white/20 text-slate-900 dark:text-slate-200 border border-slate-300 dark:border-white/15 transition-all cursor-pointer"
               >
                 {tag}
               </button>

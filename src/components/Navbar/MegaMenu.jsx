@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 
 /**
@@ -8,9 +9,10 @@ import { ChevronDown } from "lucide-react";
  */
 function MenuItem({ item }) {
   const Icon = item.icon;
+
   return (
-    <a
-      href={item.href || "#services"}
+    <Link
+      href={item.href || "/#services"}
       className="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-200/90 dark:hover:bg-slate-800/90 border border-transparent hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200 group"
     >
       <div className="p-2 rounded-lg bg-slate-200/60 dark:bg-white/10 border border-slate-300/60 dark:border-white/15 text-slate-800 dark:text-slate-200 group-hover:scale-105 transition-transform flex-shrink-0">
@@ -27,11 +29,11 @@ function MenuItem({ item }) {
             </span>
           )}
         </div>
-        <p className="text-xs text-slate-600 dark:text-slate-300 truncate mt-0.5 font-medium">
+        <p className="text-xs text-slate-700 dark:text-slate-300 truncate mt-0.5 font-medium">
           {item.desc}
         </p>
       </div>
-    </a>
+    </Link>
   );
 }
 
@@ -57,7 +59,7 @@ export default function MegaMenu({ label, items, headerTitle, isActive, onSelect
         tabIndex={0}
         className="dropdown-content z-[1] p-3.5 glass-dropdown rounded-2xl w-80 sm:w-96 shadow-2xl mt-2 backdrop-blur-2xl"
       >
-        <div className="text-[10px] font-bold tracking-widest text-slate-700 dark:text-slate-300 uppercase px-3 py-1 mb-1 font-sans">
+        <div className="text-[10px] font-extrabold tracking-widest text-slate-800 dark:text-slate-300 uppercase px-3 py-1 mb-1 font-sans">
           {headerTitle}
         </div>
         <div className="grid gap-1">

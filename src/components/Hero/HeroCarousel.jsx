@@ -24,7 +24,7 @@ const HERO_EVENTS = [
     date: "SEP 28 - OCT 02, 2026",
     time: "08:00 PM EST",
     location: "Nexus Arena, New York",
-    price: "$120 - $550",
+    price: "$120",
     image: "/images/concert.jpg",
     desc: "An extraordinary live concert experience blending futuristic electronic synthwave with a 70-piece live orchestra.",
     badge: "WORLD TOUR",
@@ -41,7 +41,7 @@ const HERO_EVENTS = [
     date: "NOV 14, 2026",
     time: "07:30 PM CET",
     location: "Palais de Grand Opera, Paris",
-    price: "$450 - $1,800",
+    price: "$450",
     image: "/images/gala.jpg",
     desc: "An exclusive black-tie gala featuring champagne receptions, celebrity red carpet arrivals, and world-class opera.",
     badge: "VIP EXCLUSIVE",
@@ -58,7 +58,7 @@ const HERO_EVENTS = [
     date: "DEC 08 - 10, 2026",
     time: "04:00 PM JST",
     location: "Outdoor Arena, Tokyo",
-    price: "$180 - $720",
+    price: "$180",
     image: "/images/festival.jpg",
     desc: "Immerse yourself in Japan's largest open-air neon synthwave festival with giant laser stages and fireworks.",
     badge: "EARLY BIRD",
@@ -219,7 +219,7 @@ export default function HeroCarousel() {
 
           {/* Right Column: 3D Glass Ticket Pass Card */}
           <div key={`card-${animKey}`} className="lg:col-span-5 hidden lg:flex justify-center animate-slide-up">
-            <div className="w-full max-w-sm glass-dropdown rounded-3xl p-6 border border-white/15 shadow-2xl relative overflow-hidden group">
+            <div className="w-full max-w-sm bg-zinc-950/85 backdrop-blur-2xl rounded-3xl p-6 border border-white/15 shadow-2xl relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl pointer-events-none" />
 
               <div className="flex items-center justify-between border-b border-white/10 pb-4">

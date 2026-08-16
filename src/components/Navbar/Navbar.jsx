@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import NextRLogo from "./NextRLogo";
 import MegaMenu from "./MegaMenu";
 import SearchModal from "./SearchModal";
@@ -12,17 +14,19 @@ import { Search, Sun, Moon, Sparkles, Menu as MenuIcon, X, ArrowRight } from "lu
  * NexTicket Minimalist Navbar Component
  */
 export default function Navbar() {
+  const pathname = usePathname();
   const [theme, setTheme] = useState("dark");
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeTab, setActiveTab] = useState("Home");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
-  // Synchronize Dark/Light Theme with HTML data-theme attribute
+  // Synchronize Dark/Light Theme with HTML data-theme attribute & dark class
   useEffect(() => {
     const savedTheme = localStorage.getItem("nextr_theme") || "dark";
     setTheme(savedTheme);
     document.documentElement.setAttribute("data-theme", savedTheme);
+    document.documentElement.classList.toggle("dark", savedTheme === "dark");
   }, []);
 
   const toggleTheme = () => {
@@ -30,6 +34,7 @@ export default function Navbar() {
     setTheme(nextTheme);
     localStorage.setItem("nextr_theme", nextTheme);
     document.documentElement.setAttribute("data-theme", nextTheme);
+    document.documentElement.classList.toggle("dark", nextTheme === "dark");
   };
 
   // Scroll detection for minimal floating glass container transition
@@ -38,6 +43,12 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Compute active navigation states dynamically from Next.js pathname
+  const isEventsRoute = pathname?.startsWith("/events");
+  const isHomeRoute = pathname === "/" && activeTab === "Home";
+  const isAboutRoute = pathname === "/" && activeTab === "About";
+  const isContactRoute = pathname === "/" && activeTab === "Contact";
 
   return (
     <>
@@ -56,31 +67,31 @@ export default function Navbar() {
           <div className="px-5 sm:px-7 h-16 sm:h-18 flex items-center justify-between gap-6">
             
             {/* Left: NexTicket Brand Logo */}
-            <a href="#home" className="flex items-center">
+            <Link href="/" className="flex items-center">
               <NextRLogo layout="horizontal" />
-            </a>
+            </Link>
 
             {/* Center: Navigation Bar Links & Dropdowns */}
             <nav
               className="hidden lg:flex items-center gap-1.5 p-1 rounded-full border border-slate-200 dark:border-white/10 backdrop-blur-md"
               style={{ backgroundColor: "var(--nav-inner-bg)" }}
             >
-              <a
-                href="#home"
+              <Link
+                href="/"
                 onClick={() => setActiveTab("Home")}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-250 ${
-                  activeTab === "Home" ? "nav-link-active" : "nav-link"
+                  isHomeRoute && !isEventsRoute ? "nav-link-active" : "nav-link"
                 }`}
               >
                 Home
-              </a>
+              </Link>
 
               {/* Events Dropdown */}
               <MegaMenu
                 label="Events"
                 items={EVENT_CATEGORIES}
                 headerTitle="Featured Categories"
-                isActive={activeTab === "Events"}
+                isActive={isEventsRoute}
                 onSelect={() => setActiveTab("Events")}
               />
 
@@ -89,29 +100,29 @@ export default function Navbar() {
                 label="Services"
                 items={SERVICES_LIST}
                 headerTitle="Management Solutions"
-                isActive={activeTab === "Services"}
+                isActive={pathname === "/" && activeTab === "Services"}
                 onSelect={() => setActiveTab("Services")}
               />
 
-              <a
-                href="#about"
+              <Link
+                href="/#about"
                 onClick={() => setActiveTab("About")}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-250 ${
-                  activeTab === "About" ? "nav-link-active" : "nav-link"
+                  isAboutRoute && !isEventsRoute ? "nav-link-active" : "nav-link"
                 }`}
               >
                 About Us
-              </a>
+              </Link>
 
-              <a
-                href="#contact"
+              <Link
+                href="/#contact"
                 onClick={() => setActiveTab("Contact")}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-250 ${
-                  activeTab === "Contact" ? "nav-link-active" : "nav-link"
+                  isContactRoute && !isEventsRoute ? "nav-link-active" : "nav-link"
                 }`}
               >
                 Contact
-              </a>
+              </Link>
             </nav>
 
             {/* Right Side: Action Controls & Buttons */}
